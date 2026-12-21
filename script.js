@@ -25,7 +25,7 @@ cityInput.addEventListener("keydown", function (event) {
 async function getWeather(query) {
   message.textContent = "Loading weather information...";
   try {
-   const url = `/api/weather?${query}`;
+   const url = `https://weatherapp-backend1.onrender.com/api/weather?${query}`;
     const response = await fetch(url);
 
     if (!response.ok) {
