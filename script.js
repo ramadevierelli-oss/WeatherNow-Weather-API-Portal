@@ -79,3 +79,9 @@ locationBtn.addEventListener("click", function () {
     message.textContent = "Location permission denied";
   });
 });
+cityInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    const city = cityInput.value.trim();
+    if (city) getWeather(`city=${city}`);
+  }
+});
