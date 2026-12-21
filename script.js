@@ -25,7 +25,7 @@ cityInput.addEventListener("keydown", function (event) {
 async function getWeather(city) {
   message.textContent = "Loading weather information...";
   try {
-    const url = `http://localhost:3000/api/weather?city=${encodeURIComponent(city)}`;
+    const url = `/api/weather?city=${city}`;
     const response = await fetch(url);
 
     if (!response.ok) {
