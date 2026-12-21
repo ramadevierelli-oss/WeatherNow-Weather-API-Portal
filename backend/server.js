@@ -17,11 +17,11 @@ if (!API_KEY) {
 app.use(express.static(path.join(__dirname, '..')));
 
 app.get('/api/weather', async (req, res) => {
-    const city = req.query.city;
-    if (!city) return res.status(400).json({ message: 'City is required' });
+   const { city, lat, lon } = req.query;
+  if (!city && (!lat || !lon)) return res.status(400).json({ message: 'City is required' });
     try {
         const response = await axios.get('https://api.openweathermap.org/data/2.5/weather', {
-            params: { q: city, appid: API_KEY, units: 'metric' }
+           params: { ...(city ? { q: city } : { lat, lon }), appid: API_KEY, units: 'metric' }
         });
         res.json(response.data);
     } catch (error) {
