@@ -11,7 +11,7 @@ searchBtn.addEventListener("click", function () {
         return;
     }
 
-    getWeather(city);
+   getWeather(`city=${city}`);
 });
 
 // Enter key event
@@ -22,10 +22,10 @@ cityInput.addEventListener("keydown", function (event) {
 });
 
 // Get weather information
-async function getWeather(city) {
+async function getWeather(query) {
   message.textContent = "Loading weather information...";
   try {
-    const url = `/api/weather?city=${city}`;
+   const url = `/api/weather?${query}`;
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -68,3 +68,14 @@ async function getWeather(city) {
     message.textContent = error.message;
   }
 }
+const locationBtn = document.getElementById("locationBtn");
+locationBtn.addEventListener("click", function () {
+  message.textContent = "Getting your location...";
+  navigator.geolocation.getCurrentPosition(async function (pos) {
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+    getWeather(`lat=${lat}&lon=${lon}`);
+  }, function () {
+    message.textContent = "Location permission denied";
+  });
+});
